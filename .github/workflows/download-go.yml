@@ -45,6 +45,14 @@ jobs:
 
           echo "SHA-256 verification passed."
 
+      - name: Upload verified archive for development environment
+        uses: actions/upload-artifact@v4
+        with:
+          name: go1.27.5-linux-amd64
+          path: ${{ env.GO_ARCHIVE }}
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
